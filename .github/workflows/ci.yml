@@ -169,7 +169,8 @@ jobs:
   # Flags pull requests that remove or rewrite lines in test files. Adding tests
   # is fine. Deliberately independent: no other job needs it, and it is not a
   # required check in branch protection, so it shows red on the PR without
-  # blocking the merge (deploy.yml runs on push to main and never waits on it).
+  # blocking the merge. On push to main it is skipped, so it never holds up
+  # deploy.yml (which waits for this workflow to succeed).
   test-changes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
